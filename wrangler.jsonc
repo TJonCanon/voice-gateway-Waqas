@@ -1,0 +1,17 @@
+{
+  "name": "voice-gateway",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-08-10",
+  "observability": { "enabled": true },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "CallSession", "class_name": "CallSession" }
+    ]
+  },
+
+  // IMPORTANT: use new_sqlite_classes on the free plan
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CallSession"] }
+  ]
+}
